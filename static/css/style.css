@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Trackr</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f3f8f3;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      background-color: #2e7d32;
+      color: white;
+      padding: 1rem 2rem;
+    }
+
+    header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2e7d32;
+      font-size: 2rem;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #1b5e20;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      margin: 1.5rem auto;
+      max-width: 500px;
+    }
+
+    .recs ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .recs li {
+      padding: 8px 0;
+      font-size: 1rem;
+    }
+
+    .recs li::before {
+      content: "🌱 ";
+    }
+
+    .actions a {
+      text-decoration: none;
+      color: #2e7d32;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="logo.png" alt="logo" />
+    <h2>EL TRACKR</h2>
+    <nav style="margin-left:auto;">
+      <a href=">Dashboard</a>
+      <a href=">Nuevo Registro</a>
+      <a href=">Análisis</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Monitorea, analiza y compensa tu huella 🌍</h1>
+    <p>Calcula tus emisiones y obtén recomendaciones personalizadas para reducirlas.</p>
+
+    <div class="card">
+      <h2>Huella Personalizada</h2>
+      <p class="highlight">🌿 -0.0 tCO₂</p>
+      <p><b>Emisiones mensuales de:</b> Ricardo</p>
+
+      <div class="recs">
+        <h3>Recomendaciones</h3>
+        <ul>
+          <li>Plantar 10 árboles por cada 1 tCO₂</li>
+          <li>Reducir el consumo energético en 15%</li>
+          <li>Compensar viajes con créditos verdes</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <a href=">✏️ Editar</a>
+        <a href=">🗑️ Eliminar</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 EL TRACKR — Por un planeta más verde 💚</p>
+  </footer>
+</body>
+</html>

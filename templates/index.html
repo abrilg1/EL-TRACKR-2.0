@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EL TRACKR 🌿 | Monitor de Huella</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/hoja.png') }}" alt="logo">
+      <h2>EL TRACKR</h2>
+    </div>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/create">Nuevo Registro</a></li>
+      <li><a href="#">Análisis</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <div class="dashboard">
+    <!-- Panel de información -->
+    <div class="info-card">
+      <h1>Monitorea, analiza y compensa tu huella 🌎</h1>
+      <p>Calcula tus emisiones y obtén recomendaciones personalizadas para reducirlas.</p>
+      <a href="/create" class="btn">➕ Nuevo Registro</a>
+    </div>
+
+    <!-- Panel de resultados -->
+    <div class="data-card">
+      <h3>Huella Personalizada</h3>
+      {% if registros %}
+        {% for r in registros %}
+        <div class="result-box">
+          <div class="emission">
+            <h2><span class="footprint">🦶</span> {{ r.co2_total }} <small>tCO₂</small></h2>
+            <p>Emisiones mensuales de <strong>{{ r.nombre }}</strong></p>
+            <div class="progress-bar">
+              <div class="progress" style="width: {{ r.co2_total * 10 }}></div>
+            </div>
+          </div>
+          <div class="insights">
+            <h4>Recomendaciones</h4>
+            <ul>
+              <li>🌳 Plantar 10 árboles por cada 1 tCO₂</li>
+              <li>💡 Reducir el consumo energético en 15%</li>
+              <li>🚲 Compensar viajes con créditos verdes</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a href="/edit/{{ r._id }}" class="btn small">✏️ Editar</a>
+            <a href="/delete/{{ r._id }}" class="btn danger small">🗑 Eliminar</a>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p>No hay registros aún. Crea uno nuevo para comenzar.</p>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>
